@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Akçınar Toplu Yemek</title>
+<!--
+  ÖRNEK SİTE. Akçınar Toplu Yemek hayalî bir işletmedir; menü, fiyat,
+  kapasite ve adres örnektir. Toplu yemek / catering firmalarına
+  "sizin siteniz böyle olur" diye gösterilir. Gerçek bir firma için:
+  - en üstteki "örnek site" şeridi silinir,
+  - FIRMA bloğundaki whatsapp alanına firmanın numarası yazılır
+    (90 ile başlayan, boşluksuz),
+  - FIYAT bloğu firmanın kendi kişi başı fiyatlarıyla doldurulur,
+  - robots noindex satırı silinir.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, plain: a toplu yemek firm talking to factory and office buyers
+   IDEA the stainless steel tabldot tray: every day is one tray, compartments filled
+   PICTURE a large top-down tabldot tray with four filled compartments, steel and food colours
+   COLOUR white ground, deep work blue field, steel grey, turmeric accent
+   TYPE Archivo wide 800 for titles, Archivo for text
+   LAYOUT blue band: title left, tray right on laptop; below, quote calculator then weekly trays */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d141c);
+--ink:light-dark(#111c27,#e8eef4);
+--soft:light-dark(#566574,#a2b0be);
+--line:light-dark(#dde3e9,#24313e);
+--panel:light-dark(#f2f5f8,#141e29);
+--blue:light-dark(#123a6b,#0f2f57);
+--blue2:light-dark(#0c2a4f,#0a223f);
+--tur:#e3a21a;
+--steel1:#eef1f4;--steel2:#b7c0c9;--steel3:#8a96a2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:112%;line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,54px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,38px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 14px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.serit{background:var(--tur);color:#111c27;font-size:14px;text-align:center;padding:7px 16px;font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:var(--blue2);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;min-height:58px;padding-block:8px}
+.logo{font-weight:800;font-stretch:118%;font-size:20px;text-decoration:none;margin-right:auto;display:flex;gap:10px;align-items:center}
+nav a.l{text-decoration:none;font-weight:600;font-size:15px;opacity:.9}
+nav a.l:hover{opacity:1;text-decoration:underline}
+.hero{background:var(--blue);color:#fff;padding:clamp(32px,5vw,60px) 0}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .alt{font-size:clamp(17px,2vw,19px);opacity:.92;max-width:50ch}
+.rakamlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 24px;padding:16px 0;border-top:1px solid rgba(255,255,255,.25);border-bottom:1px solid rgba(255,255,255,.25)}
+.rakamlar b{display:block;font-size:clamp(24px,3vw,32px);font-stretch:112%;line-height:1.1;white-space:nowrap}
+.rakamlar span{font-size:14px;opacity:.85}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:12px 22px;border-radius:8px;font:700 16px Archivo,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.ana{background:var(--tur);color:#111c27}
+.btn.ana:hover{filter:brightness(1.07)}
+.btn.iki{color:#fff;border-color:rgba(255,255,255,.55);background:transparent}
+.btn.wa{background:#1f8a4c;color:#fff}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--tur);outline-offset:2px}
+.hrow{display:flex;flex-wrap:wrap;gap:12px}
+.tepsi{display:block;width:100%;height:auto;max-height:420px}
+section{padding:clamp(40px,6vw,72px) 0;border-bottom:1px solid var(--line)}
+.teklif{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.form{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.ikili{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+label{display:block;font-weight:700;font-size:15px;margin:12px 0 4px}
+input,select,textarea{width:100%;font:16px Archivo,sans-serif;padding:11px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=range]{padding:0;border:0;accent-color:var(--blue);height:44px}
+.kisi{display:flex;justify-content:space-between;align-items:baseline}
+.kisi output{font-weight:800;font-size:22px;font-stretch:112%;white-space:nowrap}
+.secim{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.secim button{min-height:48px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer;padding:6px 8px;line-height:1.25}
+.secim button[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#fff}
+.sonuc{background:var(--blue);color:#fff;border-radius:14px;padding:24px;position:sticky;top:80px}
+.sonuc .buyuk{font-size:clamp(38px,5.4vw,56px);font-weight:800;font-stretch:112%;line-height:1;white-space:nowrap}
+.sonuc .satir{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:15px}
+.sonuc .satir b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.sonuc .not{font-size:14px;opacity:.85;margin:14px 0 16px}
+.mesaj{white-space:pre-wrap;background:#dcf8c6;color:#1b2a1f;border-radius:12px 12px 2px 12px;padding:14px 16px;font-size:15px;margin-top:14px;display:none}
+.mesaj.var{display:block}
+.uyari{font-size:14px;margin:8px 0 0;opacity:.9}
+.hafta{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:22px}
+.gun{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.gun h3{font-size:16px;color:var(--blue);margin-bottom:8px}
+:root[data-theme=dark] .gun h3{color:#8fb4ea}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .gun h3{color:#8fb4ea}}
+.gun svg{display:block;width:100%;height:auto;margin-bottom:10px}
+.gun ul{list-style:none;margin:0;padding:0;font-size:14px}
+.gun li{padding:4px 0;border-top:1px solid var(--line)}
+.gun li:first-child{border-top:0}
+.ornek{font-size:14px;color:var(--soft);margin-top:12px}
+.hiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.hiz div{border-top:4px solid var(--tur);padding-top:14px}
+.hiz p{color:var(--soft);margin:0}
+.sure{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:22px}
+.sure b{display:block;font-size:30px;font-stretch:112%;color:var(--tur);line-height:1}
+.sure p{margin:6px 0 0;color:var(--soft)}
+footer{background:var(--blue2);color:#fff;padding:30px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+@media(max-width:900px){.hafta{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}.sure{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hgrid,.teklif{grid-template-columns:minmax(0,1fr)}.hiz{grid-template-columns:minmax(0,1fr)}.sonuc{position:static}.tepsi{max-height:300px}}
+@media(max-width:480px){nav a.l{display:none}.ikili{grid-template-columns:minmax(0,1fr)}.rakamlar{grid-template-columns:repeat(3,minmax(0,1fr))}.rakamlar b{font-size:21px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="serit">Bu bir örnek sitedir. Akçınar Toplu Yemek hayalî bir işletmedir; menü, fiyat ve kapasite örnektir.</div>
+<nav><div class="wrap">
+  <a class="logo" href="#ust"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="5" width="22" height="16" rx="3" fill="#e3a21a"/><path d="M13 5v16M2 13h11" stroke="#0c2a4f" stroke-width="2"/></svg>Akçınar Toplu Yemek</a>
+  <a class="l" href="#teklif">Fiyat hesapla</a>
+  <a class="l" href="#menu">Haftalık menü</a>
+  <a class="l" href="#hizmet">Hizmetler</a>
+  <a class="l" href="#iletisim">İletişim</a>
+</div></nav>
+
+<header class="hero" id="ust">
+  <div class="wrap hgrid">
+    <div>
+      <h1>Fabrika ve ofisler için günlük tabldot yemek</h1>
+      <p class="alt">Her sabah kendi mutfağımızda pişiriyoruz, öğlen sıcak olarak iş yerinize getiriyoruz. Ya da sizin yemekhanenizde, sizin mutfağınızda üretiyoruz.</p>
+      <div class="rakamlar">
+        <div><b>1.200</b><span>kişilik günlük kapasite</span></div>
+        <div><b>4 çeşit</b><span>her gün değişen menü</span></div>
+        <div><b>11:30</b><span>sıcak teslim</span></div>
+      </div>
+      <div class="hrow">
+        <a class="btn ana" href="#teklif">Kişi başı fiyatı hesaplayın</a>
+        <a class="btn iki" href="#menu">Bu haftanın menüsü</a>
+      </div>
+    </div>
+    <svg class="tepsi" viewBox="0 0 560 400" role="img" aria-label="Paslanmaz çelik tabldot tepsisi: çorba, ana yemek, pilav ve salata gözleri dolu">
+      <defs>
+        <linearGradient id="celik" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".55" stop-color="#c3cbd3"/><stop offset="1" stop-color="#8f9ba6"/></linearGradient>
+        <linearGradient id="goz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa5b0"/><stop offset="1" stop-color="#d7dde2"/></linearGradient>
+        <radialGradient id="corba" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#f0a33c"/><stop offset="1" stop-color="#c46a17"/></radialGradient>
+        <radialGradient id="yemek" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#b8502a"/><stop offset="1" stop-color="#7a2c12"/></radialGradient>
+        <pattern id="pirinc" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="#f7f1df"/><ellipse cx="4" cy="3" rx="3" ry="1.3" fill="#e8dcbc"/><ellipse cx="10" cy="7" rx="3" ry="1.3" fill="#e8dcbc" transform="rotate(20 10 7)"/></pattern>
+      </defs>
+      <ellipse cx="284" cy="378" rx="250" ry="16" fill="#000" opacity=".25"/>
+      <rect x="20" y="20" width="520" height="350" rx="34" fill="url(#celik)"/>
+      <rect x="20" y="20" width="520" height="350" rx="34" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>
+      <rect x="44" y="44" width="292" height="188" rx="22" fill="url(#goz)"/>
+      <rect x="52" y="52" width="276" height="172" rx="18" fill="url(#yemek)"/>
+      <g fill="#5e1f0a" opacity=".55"><circle cx="110" cy="110" r="16"/><circle cx="170" cy="150" r="20"/><circle cx="240" cy="105" r="15"/><circle cx="270" cy="175" r="18"/><circle cx="120" cy="180" r="14"/></g>
+      <g fill="#e3a21a"><circle cx="150" cy="95" r="6"/><circle cx="210" cy="185" r="6"/><circle cx="290" cy="130" r="5"/></g>
+      <g fill="#3f8a3a"><path d="M95 140l14-6 2 10z"/><path d="M220 130l14-5 1 10z"/><path d="M260 70l12-6 2 9z"/></g>
+      <rect x="356" y="44" width="160" height="188" rx="22" fill="url(#goz)"/>
+      <circle cx="436" cy="138" r="70" fill="#e4e8ec"/>
+      <circle cx="436" cy="138" r="60" fill="url(#corba)"/>
+      <path d="M402 120c18-10 40-10 64 2" stroke="#ffd48a" stroke-width="5" fill="none" opacity=".7" stroke-linecap="round"/>
+      <circle cx="456" cy="150" r="5" fill="#7a2c12" opacity=".5"/>
+      <rect x="44" y="252" width="224" height="96" rx="20" fill="url(#goz)"/>
+      <rect x="52" y="260" width="208" height="80" rx="16" fill="url(#pirinc)"/>
+      <rect x="288" y="252" width="228" height="96" rx="20" fill="url(#goz)"/>
+      <rect x="296" y="260" width="212" height="80" rx="16" fill="#7fbf4d"/>
+      <g fill="#d93a2b"><circle cx="330" cy="290" r="11"/><circle cx="410" cy="312" r="12"/><circle cx="470" cy="284" r="10"/></g>
+      <g fill="#f4f1e8"><path d="M350 315h40l-6 8h-30z"/><path d="M430 280h36l-5 7h-26z"/></g>
+      <g fill="#3d7a2c"><circle cx="372" cy="282" r="8"/><circle cx="452" cy="322" r="9"/><circle cx="318" cy="324" r="7"/></g>
+    </svg>
+  </div>
+</header>
+
+<section id="teklif">
+  <div class="wrap teklif">
+    <div class="form">
+      <h2>Kişi başı fiyatınızı hesaplayın</h2>
+      <p>Kişi sayısını ve menü tipini seçin, tahmini fiyatı hemen görün. Beğenirseniz teklif talebiniz tek dokunuşla bize gelir.</p>
+      <div class="kisi"><label for="kisi">Günlük kişi sayısı</label><output id="kisiCikti" for="kisi">120 kişi</output></div>
+      <input type="range" id="kisi" min="20" max="600" step="10" value="120">
+      <label>Menü</label>
+      <div class="secim" id="menuSec" role="group" aria-label="Menü tipi">
+        <button type="button" data-v="3" aria-pressed="false">3 çeşit<br><small>çorba, ana yemek, pilav</small></button>
+        <button type="button" data-v="4" aria-pressed="true">4 çeşit<br><small>+ salata veya tatlı</small></button>
+      </div>
+      <label>Servis</label>
+      <div class="secim" id="servisSec" role="group" aria-label="Servis şekli">
+        <button type="button" data-v="tasima" aria-pressed="true">Taşımalı<br><small>sıcak teslim</small></button>
+        <button type="button" data-v="yerinde" aria-pressed="false">Yerinde üretim<br><small>sizin mutfağınızda</small></button>
+      </div>
+      <div class="ikili">
+        <div><label for="gun">Haftada kaç gün</label><select id="gun"><option value="5">5 gün</option><option value="6">6 gün</option><option value="7">7 gün</option></select></div>
+        <div><label for="ayran">İçecek</label><select id="ayran"><option value="0">Yok</option><option value="12">Ayran (+12 TL)</option></select></div>
+      </div>
+      <div class="ikili">
+        <div><label for="firma">Firma adı</label><input id="firma" autocomplete="organization"></div>
+        <div><label for="ilce">İlçe / OSB</label><input id="ilce" placeholder="Örn. Esenyurt"></div>
+      </div>
+    </div>
+    <div class="sonuc" aria-live="polite">
+      <div class="satir" style="border:0;padding-top:0"><span>Kişi başı, KDV hariç</span></div>
+      <div class="buyuk" id="kb">0 TL</div>
+      <div style="height:14px"></div>
+      <div class="satir"><span>Günlük</span><b id="gunluk">0 TL</b></div>
+      <div class="satir"><span>Aylık (4,3 hafta)</span><b id="aylik">0 TL</b></div>
+      <div class="satir"><span>Kişi sayısı indirimi</span><b id="indirim">Yok</b></div>
+      <p class="not">Tahmini fiyattır; kesin teklif menü ve tadım görüşmesinden sonra verilir. 100 kişi üzerine %5, 250 kişi üzerine %10 indirim uygulanır.</p>
+      <button class="btn ana" id="iste" type="button">Bu fiyatla teklif isteyin</button>
+      <div class="mesaj" id="mesaj"></div>
+      <p class="uyari" id="uyari"></p>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <h2>Bu haftanın menüsü</h2>
+    <p>Menüyü diyetisyenimiz 4 haftalık döngüyle hazırlıyor. Aynı yemek bir ay içinde iki kez çıkmaz.</p>
+    <div class="hafta" id="hafta"></div>
+    <p class="ornek">Menü örnektir. Gerçek sitede her hafta güncellenir.</p>
+  </div>
+</section>
+
+<section id="hizmet">
+  <div class="wrap">
+    <h2>Hizmetlerimiz</h2>
+    <div class="hiz">
+      <div><h3>Taşımalı tabldot</h3><p>Yemekler sabah mutfağımızda pişer, ısı yalıtımlı kaplarla öğlen sıcak teslim edilir. Servis personeli isteğe bağlı.</p></div>
+      <div><h3>Yerinde üretim</h3><p>Kendi yemekhanesi olan firmalarda aşçımız ve ekibimizle sizin mutfağınızda üretim yapıyoruz.</p></div>
+      <div><h3>Toplantı ve organizasyon</h3><p>Açılış, toplantı, kokteyl ve özel günler için 30 kişiden başlayan menüler.</p></div>
+    </div>
+    <div class="sure">
+      <div><b>1. gün</b><p>Teklif ve menü görüşmesi</p></div>
+      <div><b>3. gün</b><p>Ücretsiz tadım, iş yerinizde</p></div>
+      <div><b>5. gün</b><p>Sözleşme</p></div>
+      <div><b>7. gün</b><p>İlk servis</p></div>
+    </div>
+    <p class="ornek">Gerçek sitede bu bölüme firmanın hijyen belgeleri ve referans olduğu iş yerleri eklenir.</p>
+  </div>
+</section>
+
+<section id="iletisim">
+  <div class="wrap teklif">
+    <div>
+      <h2>İletişim</h2>
+      <p>Organize Sanayi Bölgesi, 7. Cadde No 21<br>Hafta içi 07:00–17:00</p>
+      <p>Teslimat bölgemiz: Esenyurt, Beylikdüzü, Avcılar, Büyükçekmece ve çevre OSB'ler.</p>
+    </div>
+    <div>
+      <h3>Teklif ve tadım için</h3>
+      <p>Yukarıdaki hesaplayıcıdan talebinizi gönderin ya da doğrudan WhatsApp'tan yazın. Aynı gün dönüyoruz.</p>
+      <a class="btn wa" href="#teklif">WhatsApp'tan yazın</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <span>Akçınar Toplu Yemek · Kurumsal yemek hizmetleri</span>
+  <span>Örnek site · Hayalî işletme</span>
+</div></footer>
+
+<script>
+{
+const FIRMA = { whatsapp: "" }; /* gerçek sitede: 905xxxxxxxxx */
+const FIYAT = { uc: 210, dort: 245, yerinde: -20 }; /* kişi başı TL, KDV hariç, örnek */
+const HAFTA = [
+  ["Pazartesi", ["Mercimek çorbası","Etli kuru fasulye","Pirinç pilavı","Turşu"]],
+  ["Salı", ["Ezogelin çorbası","Tavuk sote","Bulgur pilavı","Mevsim salata"]],
+  ["Çarşamba", ["Yayla çorbası","İzmir köfte","Şehriyeli pilav","Sütlaç"]],
+  ["Perşembe", ["Domates çorbası","Etli nohut","Pirinç pilavı","Cacık"]],
+  ["Cuma", ["Tarhana çorbası","Fırın tavuk","Sebzeli bulgur","Revani"]]
+];
+const $ = id => document.getElementById(id);
+const tl = n => Math.round(n).toLocaleString("tr-TR") + " TL";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let menu = "4", servis = "tasima";
+
+/* haftalık tepsiler */
+const renk = [["#e09a36","#8a3b1c","#f3ead3","#7fbf4d"],["#d9822b","#c27a3a","#c9a76a","#79b84a"],["#efe3c2","#7a2c12","#f3ead3","#f4efe2"],["#d4452f","#b0682c","#f3ead3","#eef3e6"],["#c9762a","#d79a4a","#b8a06a","#d8b07a"]];
+$("hafta").innerHTML = HAFTA.map(([g,y],i) => {
+  const c = renk[i];
+  return `<div class="gun"><h3>${esc(g)}</h3><svg viewBox="0 0 160 110" aria-hidden="true"><rect x="2" y="2" width="156" height="106" rx="12" fill="#c3cbd3"/><rect x="10" y="10" width="86" height="54" rx="8" fill="${c[1]}"/><circle cx="127" cy="37" r="23" fill="${c[0]}" stroke="#e4e8ec" stroke-width="4"/><rect x="10" y="72" width="68" height="28" rx="7" fill="${c[2]}"/><rect x="86" y="72" width="64" height="28" rx="7" fill="${c[3]}"/></svg><ul>${y.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
+}).join("");
+
+/* hesaplayıcı */
+function hesap(){
+  const kisi = +$("kisi").value, gun = +$("gun").value, ayran = +$("ayran").value;
+  const taban = (menu === "3" ? FIYAT.uc : FIYAT.dort) + (servis === "yerinde" ? FIYAT.yerinde : 0) + ayran;
+  const ind = kisi > 250 ? .10 : kisi > 100 ? .05 : 0;
+  const kb = taban * (1 - ind);
+  $("kisiCikti").textContent = kisi + " kişi";
+  $("kb").textContent = tl(kb);
+  $("gunluk").textContent = tl(kb * kisi);
+  $("aylik").textContent = tl(kb * kisi * gun * 4.3);
+  $("indirim").textContent = ind ? "%" + ind*100 : "Yok";
+  return {kisi, gun, ayran, kb, ind};
+}
+function secici(id, set){
+  $(id).addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    for (const x of $(id).children) x.setAttribute("aria-pressed", x === b);
+    set(b.dataset.v); hesap();
+  });
+}
+secici("menuSec", v => menu = v);
+secici("servisSec", v => servis = v);
+for (const id of ["kisi","gun","ayran"]) $(id).addEventListener("input", hesap);
+hesap();
+
+$("iste").addEventListener("click", () => {
+  const r = hesap(), firma = $("firma").value.trim(), ilce = $("ilce").value.trim();
+  if (!firma) { $("uyari").textContent = "Firma adını yazın, teklifi ona göre hazırlayalım."; $("firma").focus(); return; }
+  const metin = `Merhaba, toplu yemek teklifi almak istiyoruz.\nFirma: ${firma}${ilce ? "\nBölge: " + ilce : ""}\nKişi sayısı: ${r.kisi}\nMenü: ${menu} çeşit${r.ayran ? " + ayran" : ""}\nServis: ${servis === "yerinde" ? "Yerinde üretim" : "Taşımalı"}\nHaftada ${r.gun} gün\nSitedeki tahmini fiyat: ${tl(r.kb)} / kişi (KDV hariç)\nTadım için uygun bir gün konuşabilir miyiz?`;
+  if (FIRMA.whatsapp) { location.href = "https://wa.me/" + FIRMA.whatsapp + "?text=" + encodeURIComponent(metin); return; }
+  $("mesaj").textContent = metin; $("mesaj").classList.add("var");
+  $("uyari").textContent = "Gerçek sitede bu mesaj tek dokunuşla firmanın WhatsApp'ına gider.";
+});
+}
+</script>
+</body>
+</html>

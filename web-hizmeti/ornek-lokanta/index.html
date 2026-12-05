@@ -98,6 +98,10 @@ section{padding:clamp(40px,6vw,72px) 0;border-bottom:1px solid var(--line)}
 .bos{color:var(--soft);margin:0 0 12px}
 .top{display:flex;justify-content:space-between;font:700 19px Rubik,sans-serif;margin:8px 0 14px}
 label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
+.secim{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 4px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:4px}
+.secim button{min-height:44px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.secim button[aria-pressed=true]{background:var(--red);color:#fff}
+select{width:100%;font:16px "Nunito Sans",sans-serif;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 input,textarea{width:100%;font:16px "Nunito Sans",sans-serif;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 input:focus,textarea:focus{outline:2px solid var(--red);border-color:var(--red)}
 .mesaj{white-space:pre-wrap;background:#dcf8c6;color:#1b2a1f;border-radius:12px 12px 2px 12px;padding:14px 16px;font-size:15px;margin-top:14px;display:none}
@@ -119,14 +123,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
   <a class="logo" href="#ust"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2c5 4 9 8 9 13a9 9 0 0 1-18 0c0-5 4-9 9-13z" fill="#f2b233"/><path d="M13 7v16" stroke="#9e2a14" stroke-width="2"/></svg>Defne Lokantası</a>
   <a class="l" href="#gunun">Günün yemekleri</a>
   <a class="l" href="#menu">Menü</a>
-  <a class="l" href="#siparis">Paket sipariş</a>
+  <a class="l" href="#siparis">Sipariş</a>
   <a class="l" href="#iletisim">Adres ve saatler</a>
 </div></nav>
 
 <header class="hero" id="ust">
   <div class="wrap">
     <h1>Her sabah taze pişen tencere yemekleri</h1>
-    <p class="alt">1998'den beri aynı köşede. Yemekler sabah 10'da ocaktan iner, öğlen sıcak servis edilir. Mahalle içine paket servisimiz var.</p>
+    <p class="alt">1998'den beri aynı köşede. Yemekler sabah 10'da ocaktan iner, öğlen sıcak servis edilir. Mahalle içine paket servisimiz var, isterseniz gelip kendiniz alın.</p>
     <div class="hrow">
       <a class="btn wa" href="#siparis"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.2 1.2z"/></svg>WhatsApp'tan sipariş</a>
       <a class="btn ac" href="#gunun">Bugün ne var?</a>
@@ -201,9 +205,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
 <section id="siparis">
   <div class="wrap siparis">
     <div>
-      <h2>Paket sipariş</h2>
-      <p>Menüden seçin, adresinizi yazın. Siparişiniz hazır bir mesaj olarak WhatsApp'ımıza gelir, biz de teslim saatini yazarız.</p>
-      <p>Paket servis 11:30–15:00 arası, lokantaya 2 km mesafeye kadar. 300 TL altı siparişlerde 40 TL servis ücreti alınır.</p>
+      <h2>Sipariş: teslimat veya gel-al</h2>
+      <p>Menüden seçin, adrese mi gelsin yoksa kendiniz mi alacaksınız, onu seçin. Siparişiniz hazır bir mesaj olarak WhatsApp'ımıza gelir, biz de onaylarız.</p>
+      <p><b>Teslimat:</b> 11:30–15:00 arası, lokantaya 2 km mesafeye kadar. 300 TL altı siparişlerde 40 TL servis ücreti alınır.</p>
+      <p><b>Gel-al:</b> Saatini siz seçin, yemeğiniz paketlenmiş olarak tezgâhta hazır beklesin. Servis ücreti yok, sırada beklemezsiniz.</p>
       <p class="ornek">Örnek sitede mesaj bir yere gönderilmez; aşağıda nasıl görüneceği gösterilir.</p>
     </div>
     <div class="sepet">
@@ -211,8 +216,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
       <ul id="sepetListe"></ul>
       <p class="bos" id="bos">Henüz bir şey eklemediniz. Menüden + ile ekleyin.</p>
       <div class="top"><span>Toplam</span><span id="toplam">0 TL</span></div>
-      <label for="adres">Teslimat adresi</label>
-      <input id="adres" autocomplete="street-address" placeholder="Mahalle, sokak, kapı no">
+      <div class="secim" id="secim" role="group" aria-label="Teslimat şekli">
+        <button type="button" data-t="teslimat" aria-pressed="true">Adrese teslim</button>
+        <button type="button" data-t="gelal" aria-pressed="false">Gel-al</button>
+      </div>
+      <div id="adresKap">
+        <label for="adres">Teslimat adresi</label>
+        <input id="adres" autocomplete="street-address" placeholder="Mahalle, sokak, kapı no">
+      </div>
+      <div id="saatKap" hidden>
+        <label for="alis">Ne zaman alacaksınız?</label>
+        <select id="alis"><option>En kısa sürede (yaklaşık 15 dk)</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option><option>16:00</option></select>
+      </div>
       <label for="not">Not (isteğe bağlı)</label>
       <textarea id="not" rows="2" placeholder="Örn. pilav az olsun"></textarea>
       <p></p>
@@ -306,12 +321,21 @@ $("menuKap").innerHTML = MENU.map((k,ki) => `<div class="kat"><h3>${esc(k.k)}</h
 
 /* sepet */
 const sepet = new Map();
+let tur = "teslimat";
+$("secim").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  tur = b.dataset.t;
+  for (const x of $("secim").children) x.setAttribute("aria-pressed", x === b);
+  $("adresKap").hidden = tur !== "teslimat";
+  $("saatKap").hidden = tur === "teslimat";
+  $("uyari").textContent = ""; ciz();
+});
 function ciz(){
   const s = [...sepet.values()];
   $("bos").style.display = s.length ? "none" : "block";
   $("sepetListe").innerHTML = s.map(x => `<li><span class="ad2">${esc(x.a)}</span><button class="mk" type="button" data-a="${esc(x.a)}" data-d="-1" aria-label="Azalt">−</button><b>${x.n} × ${tl(x.f)}</b><button class="mk" type="button" data-a="${esc(x.a)}" data-d="1" aria-label="Artır">+</button></li>`).join("");
   const ara = s.reduce((t,x) => t + x.n*x.f, 0);
-  const servis = ara > 0 && ara < 300 ? 40 : 0;
+  const servis = tur === "teslimat" && ara > 0 && ara < 300 ? 40 : 0;
   $("toplam").textContent = tl(ara + servis) + (servis ? " (servis dahil)" : "");
   return {s, ara, servis};
 }
@@ -330,9 +354,11 @@ $("gonder").addEventListener("click", () => {
   const {s, ara, servis} = ciz();
   const adres = $("adres").value.trim(), not = $("not").value.trim();
   if (!s.length) { $("uyari").textContent = "Önce menüden en az bir yemek ekleyin."; return; }
-  if (!adres) { $("uyari").textContent = "Teslimat adresini yazın."; $("adres").focus(); return; }
-  const metin = "Merhaba, paket sipariş vermek istiyorum:\n" + s.map(x => `• ${x.n} × ${x.a}`).join("\n") +
-    `\nToplam: ${tl(ara+servis)}${servis ? " (40 TL servis dahil)" : ""}\nAdres: ${adres}` + (not ? `\nNot: ${not}` : "");
+  if (tur === "teslimat" && !adres) { $("uyari").textContent = "Teslimat adresini yazın."; $("adres").focus(); return; }
+  const bas = tur === "teslimat" ? "Merhaba, adrese teslim sipariş vermek istiyorum:\n" : "Merhaba, gel-al sipariş vermek istiyorum:\n";
+  const yer = tur === "teslimat" ? `\nAdres: ${adres}` : `\nAlış saati: ${$("alis").value}`;
+  const metin = bas + s.map(x => `• ${x.n} × ${x.a}`).join("\n") +
+    `\nToplam: ${tl(ara+servis)}${servis ? " (40 TL servis dahil)" : ""}` + yer + (not ? `\nNot: ${not}` : "");
   if (ISLETME.whatsapp) { location.href = "https://wa.me/" + ISLETME.whatsapp + "?text=" + encodeURIComponent(metin); return; }
   $("mesaj").textContent = metin; $("mesaj").classList.add("var");
   $("uyari").textContent = "Gerçek sitede bu mesaj tek dokunuşla lokantanın WhatsApp'ına gider.";
