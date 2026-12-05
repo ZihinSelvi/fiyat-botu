@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Defne Lokantası</title>
+<!--
+  ÖRNEK SİTE. Defne Lokantası hayalî bir işletmedir; adres, fiyat ve
+  menü örnektir. Müşteri adayına "sizin siteniz böyle olur" diye
+  gösterilir. Gerçek bir işletme için kopyalanınca:
+  - en üstteki "örnek site" şeridi silinir,
+  - ISLETME bloğundaki whatsapp alanına işletmenin numarası yazılır
+    (90 ile başlayan, boşluksuz: 905xxxxxxxxx),
+  - robots noindex satırı silinir.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a mahalle esnaf lokantası, warm and plain
+   IDEA the lokanta's steam counter and the handwritten daily list on the wall
+   PICTURE a layered scene of the counter: copper pots, steam, tiled wall
+   COLOUR tomato red field, white, saffron accent, deep olive-brown ink
+   TYPE Rubik 800 display + Nunito Sans text
+   LAYOUT title over the counter scene full width; below, today's list then menu */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a1311);
+--ink:light-dark(#2a1d17,#f6ece6);
+--soft:light-dark(#6e5a50,#c9b6ab);
+--red:light-dark(#c2361c,#a52e17);
+--red2:light-dark(#9e2a14,#7e2210);
+--saf:#f2b233;
+--panel:light-dark(#fbf3ef,#251b18);
+--line:light-dark(#ecdcd4,#3a2c27);
+--wa:#1f8a4c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px)}
+h3{font-size:19px;letter-spacing:-.01em}
+p{margin:0 0 14px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.serit{background:var(--saf);color:#2a1d17;font-size:14px;text-align:center;padding:7px 16px;font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:var(--red);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;min-height:58px;padding-block:8px}
+.logo{font:800 22px Rubik,sans-serif;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:9px}
+nav a.l{text-decoration:none;font-weight:600;font-size:15px;opacity:.92}
+nav a.l:hover{opacity:1;text-decoration:underline}
+.hero{background:var(--red);color:#fff;padding-top:26px}
+.hero h1{font-size:clamp(38px,6.4vw,64px);max-width:13ch}
+.hero .alt{font-size:clamp(17px,2vw,19px);max-width:52ch;opacity:.95}
+.hrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 26px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:12px 20px;border-radius:10px;font:700 16px "Nunito Sans",sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.wa:hover{filter:brightness(1.08)}
+.btn.ac{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.btn.ac:hover{border-color:#fff}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+.acik{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.acik i{width:10px;height:10px;border-radius:50%;background:#7be08f;display:inline-block}
+.acik.kapali i{background:#ffb4a4}
+.sahne{display:block;width:100%;height:clamp(200px,30vw,340px)}
+section{padding:clamp(40px,6vw,72px) 0;border-bottom:1px solid var(--line)}
+.gun{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,4vw,56px);align-items:start}
+.sekme{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px}
+.sekme button{font:700 15px "Nunito Sans",sans-serif;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.sekme button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.tahta{background:#24302a;color:#f4efe6;border-radius:14px;padding:22px 24px;border:10px solid #8a5a3a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.tahta h3{font-family:Rubik,sans-serif;color:var(--saf);font-size:22px;margin-bottom:14px}
+.tahta ul{list-style:none;margin:0;padding:0}
+.tahta li{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.18);font-size:17px}
+.tahta li:last-child{border-bottom:0}
+.tahta li span{flex:1}
+.tahta li b{white-space:nowrap;font-family:Rubik,sans-serif;font-weight:500}
+.tahta .not{font-size:14px;opacity:.75;margin:12px 0 0}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:20px}
+.kat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.kat h3{color:var(--red)}
+.sat{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.sat:first-of-type{border-top:0}
+.sat .ad{font-weight:600}
+.sat .ad small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.sat .fy{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.ekle{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--red);font:800 22px Rubik,sans-serif;cursor:pointer}
+.ekle:hover{border-color:var(--red)}
+.ornek{font-size:14px;color:var(--soft);margin-top:14px}
+.siparis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.sepet{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.sepet ul{list-style:none;margin:0 0 12px;padding:0}
+.sepet li{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.sepet li b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ad2{min-width:0}
+.mk{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 18px Rubik,sans-serif;cursor:pointer}
+.bos{color:var(--soft);margin:0 0 12px}
+.top{display:flex;justify-content:space-between;font:700 19px Rubik,sans-serif;margin:8px 0 14px}
+label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
+input,textarea{width:100%;font:16px "Nunito Sans",sans-serif;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--red);border-color:var(--red)}
+.mesaj{white-space:pre-wrap;background:#dcf8c6;color:#1b2a1f;border-radius:12px 12px 2px 12px;padding:14px 16px;font-size:15px;margin-top:14px;display:none}
+.mesaj.var{display:block}
+.uyari{font-size:14px;color:var(--soft);margin-top:8px}
+.bilgi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.saat{display:grid;grid-template-columns:auto auto;gap:4px 18px;justify-content:start;font-variant-numeric:tabular-nums}
+.saat .bu{font-weight:800;color:var(--red)}
+footer{background:var(--red2);color:#fff;padding:30px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+@media(max-width:760px){.gun,.siparis{grid-template-columns:minmax(0,1fr)}nav a.l{font-size:14px}}
+@media(max-width:480px){nav a.l{display:none}}
+@media(prefers-reduced-motion:reduce){.buhar{animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="serit">Bu bir örnek sitedir. Defne Lokantası hayalî bir işletmedir; menü, fiyat ve adres örnektir.</div>
+<nav><div class="wrap">
+  <a class="logo" href="#ust"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2c5 4 9 8 9 13a9 9 0 0 1-18 0c0-5 4-9 9-13z" fill="#f2b233"/><path d="M13 7v16" stroke="#9e2a14" stroke-width="2"/></svg>Defne Lokantası</a>
+  <a class="l" href="#gunun">Günün yemekleri</a>
+  <a class="l" href="#menu">Menü</a>
+  <a class="l" href="#siparis">Paket sipariş</a>
+  <a class="l" href="#iletisim">Adres ve saatler</a>
+</div></nav>
+
+<header class="hero" id="ust">
+  <div class="wrap">
+    <h1>Her sabah taze pişen tencere yemekleri</h1>
+    <p class="alt">1998'den beri aynı köşede. Yemekler sabah 10'da ocaktan iner, öğlen sıcak servis edilir. Mahalle içine paket servisimiz var.</p>
+    <div class="hrow">
+      <a class="btn wa" href="#siparis"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.2 1.2z"/></svg>WhatsApp'tan sipariş</a>
+      <a class="btn ac" href="#gunun">Bugün ne var?</a>
+      <span class="acik" id="acik"><i></i><span>Saat bilgisi</span></span>
+    </div>
+  </div>
+  <svg class="sahne" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Lokantanın tezgâhı: bakır tencereler, üstlerinde buhar, arkada çini duvar">
+    <defs>
+      <pattern id="cini" width="40" height="40" patternUnits="userSpaceOnUse">
+        <rect width="40" height="40" fill="#b23119"/>
+        <path d="M20 4l16 16-16 16L4 20z" fill="none" stroke="#d6573a" stroke-width="2"/>
+        <circle cx="20" cy="20" r="3" fill="#f2b233" opacity=".7"/>
+      </pattern>
+      <linearGradient id="bakir" x1="0" x2="1"><stop offset="0" stop-color="#e48b4c"/><stop offset=".45" stop-color="#c8662f"/><stop offset="1" stop-color="#8e3f17"/></linearGradient>
+      <linearGradient id="tez" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e3dc"/><stop offset="1" stop-color="#b9b0a7"/></linearGradient>
+      <linearGradient id="cam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
+      <g id="tencere">
+        <ellipse cx="0" cy="62" rx="92" ry="12" fill="#000" opacity=".22"/>
+        <path d="M-80 0h160v48a16 16 0 0 1-16 16h-128a16 16 0 0 1-16-16z" fill="url(#bakir)"/>
+        <path d="M-80 0h160v10h-160z" fill="#f0a36a"/>
+        <path d="M-96 8h16v8h-16zM80 8h16v8h-16z" fill="#7a3512"/>
+        <ellipse cx="0" cy="0" rx="80" ry="12" fill="#5c2a10"/>
+      </g>
+      <path id="buhar" d="M0 0c-14-18 14-30 0-48s14-30 0-48" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+    </defs>
+    <rect width="1200" height="340" fill="url(#cini)"/>
+    <rect y="0" width="1200" height="340" fill="#c2361c" opacity=".35"/>
+    <g id="buharlar"></g>
+    <ellipse cx="300" cy="196" rx="70" ry="10" fill="#e9b04a"/>
+    <ellipse cx="600" cy="196" rx="70" ry="10" fill="#8a3b1c"/>
+    <ellipse cx="900" cy="196" rx="70" ry="10" fill="#f3e3b5"/>
+    <use href="#tencere" x="300" y="196"/>
+    <use href="#tencere" x="600" y="196"/>
+    <use href="#tencere" x="900" y="196"/>
+    <rect x="0" y="252" width="1200" height="88" fill="url(#tez)"/>
+    <rect x="0" y="252" width="1200" height="8" fill="#fff" opacity=".7"/>
+    <rect x="0" y="150" width="1200" height="102" fill="url(#cam)"/>
+    <rect x="0" y="146" width="1200" height="5" fill="#fff" opacity=".5"/>
+    <g font-family="Rubik,sans-serif" font-weight="700" font-size="20" fill="#2a1d17" text-anchor="middle">
+      <rect x="235" y="278" width="130" height="34" rx="6" fill="#fff"/><text x="300" y="302">Nohut</text>
+      <rect x="535" y="278" width="130" height="34" rx="6" fill="#fff"/><text x="600" y="302">Kuru fasulye</text>
+      <rect x="835" y="278" width="130" height="34" rx="6" fill="#fff"/><text x="900" y="302">Pilav</text>
+    </g>
+  </svg>
+</header>
+
+<section id="gunun">
+  <div class="wrap gun">
+    <div>
+      <h2>Günün yemekleri</h2>
+      <p>Her gün dört-beş çeşit tencere yemeği, bir çorba ve bir tatlı çıkarıyoruz. Liste haftanın gününe göre değişir. Biten yemeği listeden düşüyoruz.</p>
+      <div class="sekme" id="sekme" role="group" aria-label="Gün seçin"></div>
+      <p class="ornek">Pazar günleri kapalıyız.</p>
+    </div>
+    <div class="tahta" aria-live="polite">
+      <h3 id="tahtaBaslik">Bugün</h3>
+      <ul id="tahtaListe"></ul>
+      <p class="not">Yarım porsiyon, tam porsiyon fiyatının %60'ıdır.</p>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <h2>Menü</h2>
+    <p>Her gün çıkan yemekler ve sabit lezzetlerimiz. + ile paket siparişinize ekleyebilirsiniz.</p>
+    <div class="menu" id="menuKap"></div>
+    <p class="ornek">Fiyatlar örnektir, KDV dahil ve tam porsiyondur.</p>
+  </div>
+</section>
+
+<section id="siparis">
+  <div class="wrap siparis">
+    <div>
+      <h2>Paket sipariş</h2>
+      <p>Menüden seçin, adresinizi yazın. Siparişiniz hazır bir mesaj olarak WhatsApp'ımıza gelir, biz de teslim saatini yazarız.</p>
+      <p>Paket servis 11:30–15:00 arası, lokantaya 2 km mesafeye kadar. 300 TL altı siparişlerde 40 TL servis ücreti alınır.</p>
+      <p class="ornek">Örnek sitede mesaj bir yere gönderilmez; aşağıda nasıl görüneceği gösterilir.</p>
+    </div>
+    <div class="sepet">
+      <h3>Siparişiniz</h3>
+      <ul id="sepetListe"></ul>
+      <p class="bos" id="bos">Henüz bir şey eklemediniz. Menüden + ile ekleyin.</p>
+      <div class="top"><span>Toplam</span><span id="toplam">0 TL</span></div>
+      <label for="adres">Teslimat adresi</label>
+      <input id="adres" autocomplete="street-address" placeholder="Mahalle, sokak, kapı no">
+      <label for="not">Not (isteğe bağlı)</label>
+      <textarea id="not" rows="2" placeholder="Örn. pilav az olsun"></textarea>
+      <p></p>
+      <button class="btn wa" id="gonder" type="button">WhatsApp'tan gönder</button>
+      <div class="mesaj" id="mesaj"></div>
+      <p class="uyari" id="uyari"></p>
+    </div>
+  </div>
+</section>
+
+<section id="iletisim">
+  <div class="wrap">
+    <h2>Adres ve saatler</h2>
+    <div class="bilgi">
+      <div>
+        <h3>Adres</h3>
+        <p>Çınaraltı Mah. Fırın Sok. No 12<br>Çarşı içi, eczanenin karşısı</p>
+        <p class="ornek">Gerçek sitede buraya Google Haritalar yol tarifi bağlantısı gelir.</p>
+      </div>
+      <div>
+        <h3>Çalışma saatleri</h3>
+        <div class="saat" id="saatler"></div>
+      </div>
+      <div>
+        <h3>Bize ulaşın</h3>
+        <p>Sipariş ve toplu yemek (iş yeri, mevlit, toplantı) için WhatsApp'tan yazın. 20 kişi üzeri siparişleri bir gün önceden alıyoruz.</p>
+        <a class="btn wa" href="#siparis" style="color:#fff">WhatsApp'tan yazın</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <span>Defne Lokantası · Ev usulü tencere yemekleri</span>
+  <span>Örnek site · Hayalî işletme</span>
+</div></footer>
+
+<script>
+{
+const ISLETME = { whatsapp: "" }; /* gerçek sitede: 905xxxxxxxxx */
+const GUNLER = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+const GUNUN = {
+  1:[["Mercimek çorbası",110],["Kuru fasulye",220],["Tavuk sote",250],["Taze fasulye",190],["Pirinç pilavı",90],["Sütlaç",120]],
+  2:[["Ezogelin çorbası",110],["Etli nohut",260],["Karnıyarık",280],["Ispanak",170],["Bulgur pilavı",85],["Revani",110]],
+  3:[["Yayla çorbası",110],["Orman kebabı",310],["Kuru fasulye",220],["Patates oturtma",230],["Pirinç pilavı",90],["Kabak tatlısı",130]],
+  4:[["Mercimek çorbası",110],["İzmir köfte",290],["Etli nohut",260],["Zeytinyağlı pırasa",170],["Şehriyeli pilav",90],["Sütlaç",120]],
+  5:[["Tarhana çorbası",110],["Hünkâr beğendi",340],["Kuru fasulye",220],["Mantar sote",200],["Pirinç pilavı",90],["Kazandibi",130]],
+  6:[["Domates çorbası",110],["Tas kebabı",320],["Etli nohut",260],["Türlü",200],["Bulgur pilavı",85],["Revani",110]]
+};
+const MENU = [
+  {k:"Çorbalar",u:[["Mercimek çorbası","Limon ve kıtır ekmekle",110],["Ezogelin çorbası","",110],["İşkembe çorbası","Sarımsaklı",160]]},
+  {k:"Tencere yemekleri",u:[["Kuru fasulye","Her gün",220],["Etli nohut","Her gün",260],["Tavuk sote","",250],["Karnıyarık","",280],["Hünkâr beğendi","Cuma",340]]},
+  {k:"Pilav ve yanında",u:[["Pirinç pilavı","Tereyağlı",90],["Bulgur pilavı","",85],["Cacık","",70],["Turşu","Ev yapımı",50],["Ayran","",40]]},
+  {k:"Tatlılar",u:[["Sütlaç","Fırında",120],["Kazandibi","",130],["Revani","",110],["Kabak tatlısı","Cevizli, mevsiminde",130]]}
+];
+const SAAT = [["Pazartesi","10:00–17:00"],["Salı","10:00–17:00"],["Çarşamba","10:00–17:00"],["Perşembe","10:00–17:00"],["Cuma","10:00–17:00"],["Cumartesi","10:00–16:00"],["Pazar","Kapalı"]];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tl = n => n.toLocaleString("tr-TR") + " TL";
+const $ = id => document.getElementById(id);
+const bugun = new Date().getDay();
+
+/* açık / kapalı */
+const simdi = new Date(), dk = simdi.getHours()*60 + simdi.getMinutes();
+const kapanis = bugun === 6 ? 16*60 : 17*60;
+const acikMi = bugun !== 0 && dk >= 600 && dk < kapanis;
+$("acik").classList.toggle("kapali", !acikMi);
+$("acik").lastElementChild.textContent = acikMi ? "Şu an açık, " + (kapanis/60) + ":00'e kadar" : "Şu an kapalı, " + (bugun === 6 || bugun === 0 ? "pazartesi" : "yarın") + " 10:00'da açılır";
+if (bugun === 6 && !acikMi && dk < 600) $("acik").lastElementChild.textContent = "Şu an kapalı, bugün 10:00'da açılır";
+if (bugun > 0 && bugun < 6 && !acikMi && dk < 600) $("acik").lastElementChild.textContent = "Şu an kapalı, bugün 10:00'da açılır";
+
+/* buhar */
+const bh = document.querySelector("#buharlar");
+bh.innerHTML = [300,600,900].map((x,i) => [-24,10].map((o,j) => `<use href="#buhar" class="buhar" x="${x+o}" y="180" style="animation:yuksel ${3.2+i*.4+j*.6}s ease-in-out ${j*.8}s infinite"/>`).join("")).join("");
+const st = document.createElement("style");
+st.textContent = "@keyframes yuksel{0%{opacity:0;transform:translateY(10px)}40%{opacity:.6}100%{opacity:0;transform:translateY(-40px)}}.buhar{transform-box:fill-box}";
+document.head.appendChild(st);
+
+/* günün yemekleri */
+let secili = bugun === 0 ? 1 : bugun;
+function tahta(){
+  const g = GUNUN[secili];
+  $("tahtaBaslik").textContent = (secili === bugun ? "Bugün, " : "") + GUNLER[secili];
+  $("tahtaListe").innerHTML = g.map(([a,f]) => `<li><span>${esc(a)}</span><b>${tl(f)}</b></li>`).join("");
+  $("sekme").innerHTML = [1,2,3,4,5,6].map(d => `<button type="button" data-g="${d}" aria-pressed="${d===secili}">${d===bugun?"Bugün":GUNLER[d]}</button>`).join("");
+}
+$("sekme").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { secili = +b.dataset.g; tahta(); } });
+tahta();
+
+/* menü */
+$("menuKap").innerHTML = MENU.map((k,ki) => `<div class="kat"><h3>${esc(k.k)}</h3>${k.u.map(([a,n,f],ui) => `<div class="sat"><span class="ad">${esc(a)}${n?`<small>${esc(n)}</small>`:""}</span><span class="fy">${tl(f)}</span><button class="ekle" type="button" data-k="${ki}" data-u="${ui}" aria-label="${esc(a)} ekle">+</button></div>`).join("")}</div>`).join("");
+
+/* sepet */
+const sepet = new Map();
+function ciz(){
+  const s = [...sepet.values()];
+  $("bos").style.display = s.length ? "none" : "block";
+  $("sepetListe").innerHTML = s.map(x => `<li><span class="ad2">${esc(x.a)}</span><button class="mk" type="button" data-a="${esc(x.a)}" data-d="-1" aria-label="Azalt">−</button><b>${x.n} × ${tl(x.f)}</b><button class="mk" type="button" data-a="${esc(x.a)}" data-d="1" aria-label="Artır">+</button></li>`).join("");
+  const ara = s.reduce((t,x) => t + x.n*x.f, 0);
+  const servis = ara > 0 && ara < 300 ? 40 : 0;
+  $("toplam").textContent = tl(ara + servis) + (servis ? " (servis dahil)" : "");
+  return {s, ara, servis};
+}
+$("menuKap").addEventListener("click", e => {
+  const b = e.target.closest(".ekle"); if (!b) return;
+  const [a,,f] = MENU[b.dataset.k].u[b.dataset.u];
+  const x = sepet.get(a) || {a, f, n:0}; x.n++; sepet.set(a, x); ciz();
+  b.textContent = "✓"; setTimeout(() => b.textContent = "+", 700);
+});
+$("sepetListe").addEventListener("click", e => {
+  const b = e.target.closest(".mk"); if (!b) return;
+  const x = sepet.get(b.dataset.a); if (!x) return;
+  x.n += +b.dataset.d; if (x.n <= 0) sepet.delete(x.a); ciz();
+});
+$("gonder").addEventListener("click", () => {
+  const {s, ara, servis} = ciz();
+  const adres = $("adres").value.trim(), not = $("not").value.trim();
+  if (!s.length) { $("uyari").textContent = "Önce menüden en az bir yemek ekleyin."; return; }
+  if (!adres) { $("uyari").textContent = "Teslimat adresini yazın."; $("adres").focus(); return; }
+  const metin = "Merhaba, paket sipariş vermek istiyorum:\n" + s.map(x => `• ${x.n} × ${x.a}`).join("\n") +
+    `\nToplam: ${tl(ara+servis)}${servis ? " (40 TL servis dahil)" : ""}\nAdres: ${adres}` + (not ? `\nNot: ${not}` : "");
+  if (ISLETME.whatsapp) { location.href = "https://wa.me/" + ISLETME.whatsapp + "?text=" + encodeURIComponent(metin); return; }
+  $("mesaj").textContent = metin; $("mesaj").classList.add("var");
+  $("uyari").textContent = "Gerçek sitede bu mesaj tek dokunuşla lokantanın WhatsApp'ına gider.";
+});
+ciz();
+
+/* saatler */
+$("saatler").innerHTML = SAAT.map(([g,s]) => { const b = g === GUNLER[bugun] ? ' class="bu"' : ""; return `<span${b}>${g}</span><span${b}>${s}</span>`; }).join("");
+}
+</script>
+</body>
+</html>
