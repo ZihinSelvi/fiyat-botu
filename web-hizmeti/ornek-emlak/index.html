@@ -83,6 +83,11 @@ section{padding:clamp(40px,6vw,72px) 0;border-bottom:1px solid var(--line)}
 .resim svg{position:absolute;inset:0;width:100%;height:100%}
 .etiket{position:absolute;left:10px;top:10px;font:800 15px "Barlow Condensed",sans-serif;letter-spacing:.04em;padding:4px 10px;border-radius:4px;background:var(--sari);color:var(--siyah)}
 .etiket.kira{background:var(--kir);color:#fff}
+.etiket.bitti{background:var(--siyah);color:#fff}
+.kart.bitti .govde{opacity:.6}
+.resim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fotolar{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:10px 0}
+.fotolar img{height:110px;width:auto;border-radius:8px;scroll-snap-align:start;flex:none}
 .govde{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .fiyat{font:800 26px "Barlow Condensed",sans-serif;white-space:nowrap}
 .fiyat small{font-size:15px;font-weight:600;color:var(--soft)}
@@ -217,33 +222,32 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
   <div class="wrap">
     <h2>Ofisimiz</h2>
     <div class="bilgi">
-      <div><h3>Adres</h3><p>Cumhuriyet Mah. Atatürk Bulvarı No 48/B<br>Beylikdüzü, İstanbul</p></div>
-      <div><h3>Çalışma saatleri</h3><p>Pazartesi – Cumartesi 09:00–19:00<br>Pazar randevuyla</p></div>
+      <div><h3>Adres</h3><p id="oAdres" style="white-space:pre-line">Cumhuriyet Mah. Atatürk Bulvarı No 48/B
+Beylikdüzü, İstanbul</p></div>
+      <div><h3>Çalışma saatleri</h3><p id="oSaat" style="white-space:pre-line">Pazartesi – Cumartesi 09:00–19:00
+Pazar randevuyla</p></div>
       <div><h3>Bize ulaşın</h3><p>Daire gezmek, değerleme ya da kredi sorusu için WhatsApp'tan yazın.</p><a class="btn wa" href="#portfoy">WhatsApp'tan yazın</a></div>
     </div>
     <p class="ornek">Gerçek sitede buraya Taşınmaz Ticareti Yetki Belgesi numarası ve Google Haritalar yol tarifi gelir.</p>
   </div>
 </section>
 
-<footer><div class="wrap"><span>Kumsal Gayrimenkul · Satılık ve kiralık konut</span><span>Örnek site · Hayalî işletme</span></div></footer>
+<footer><div class="wrap"><span>Kumsal Gayrimenkul · Satılık ve kiralık konut</span><span><a href="yonetim/">Yönetim paneli (örnek)</a> · Örnek site · Hayalî işletme</span></div></footer>
 
 <div class="perde" id="perde" role="dialog" aria-modal="true" aria-labelledby="dBaslik">
   <div class="detay" id="detay"></div>
 </div>
 
+<script src="ilanlar.js"></script>
 <script>
 {
 const OFIS = { whatsapp: "" }; /* gerçek sitede: 905xxxxxxxxx */
-const ILANLAR = [
-  {no:1041,tur:"satilik",oda:"3+1",yer:"Beylikdüzü",mah:"Adnan Kahveci Mah.",fiyat:6450000,m2:145,kat:"5 / 12",yas:4,isit:"Kombi",site:true,baslik:"Site içinde, havuzlu, otoparklı 3+1",acik:"Metrobüse 8 dakika yürüme mesafesinde, güney cephe, ebeveyn banyolu. Site içinde açık havuz, kapalı otopark ve 7/24 güvenlik.",gun:2},
-  {no:1040,tur:"kiralik",oda:"2+1",yer:"Esenyurt",mah:"Cumhuriyet Mah.",fiyat:24000,m2:105,kat:"3 / 8",yas:6,isit:"Kombi",site:true,baslik:"Eşyasız, yeni boyalı 2+1 kiralık",acik:"Okullara ve pazar yerine yakın. Daire yeni boyandı, mutfak dolapları yenilendi. Aidat 1.200 TL.",gun:3},
-  {no:1038,tur:"satilik",oda:"2+1",yer:"Esenyurt",mah:"Saadetdere Mah.",fiyat:3650000,m2:100,kat:"2 / 6",yas:9,isit:"Kombi",site:false,baslik:"Krediye uygun, ara kat 2+1",acik:"Tapusu kat mülkiyetli, krediye uygun. Balkonlu, ankastre mutfaklı. Cadde üzerinde, ulaşımı kolay.",gun:5},
-  {no:1036,tur:"kiralik",oda:"1+1",yer:"Beylikdüzü",mah:"Yakuplu Mah.",fiyat:18500,m2:65,kat:"7 / 14",yas:3,isit:"Merkezi",site:true,baslik:"Eşyalı 1+1, öğrenciye ve çalışana uygun",acik:"Tamamen eşyalı, beyaz eşyalar yeni. Sitede spor salonu ve market var. Depozito iki kira.",gun:6},
-  {no:1033,tur:"satilik",oda:"4+1",yer:"Beylikdüzü",mah:"Marmara Mah.",fiyat:9200000,m2:190,kat:"Dubleks",yas:7,isit:"Yerden ısıtma",site:true,baslik:"Deniz manzaralı dubleks 4+1",acik:"Üst katta teras ve deniz manzarası. İki banyo, giyinme odası, iki araçlık kapalı otopark.",gun:9},
-  {no:1031,tur:"satilik",oda:"1+1",yer:"Esenyurt",mah:"Mehterçeşme Mah.",fiyat:2350000,m2:60,kat:"4 / 10",yas:2,isit:"Kombi",site:true,baslik:"Yatırımlık 1+1, kiracılı",acik:"Şu an 15.000 TL kiracılı, kira düzenli ödeniyor. Yeni binada, asansörlü ve otoparklı.",gun:12},
-  {no:1029,tur:"kiralik",oda:"3+1",yer:"Esenyurt",mah:"Talatpaşa Mah.",fiyat:28000,m2:130,kat:"1 / 5",yas:11,isit:"Kombi",site:false,baslik:"Geniş aileye uygun 3+1 kiralık",acik:"Okul ve camiye yakın, geniş salon, iki balkon. Ev sahibi aynı binada oturuyor.",gun:14},
-  {no:1026,tur:"satilik",oda:"3+1",yer:"Esenyurt",mah:"Yeşilkent Mah.",fiyat:4750000,m2:135,kat:"6 / 11",yas:5,isit:"Kombi",site:true,baslik:"Takasa açık, site içinde 3+1",acik:"Daha küçük daire veya araçla takas düşünülebilir. Site içinde çocuk parkı ve kapalı otopark.",gun:18}
-];
+const VERI = window.kumsalOku();
+const ILANLAR = VERI.ilanlar;
+const etiket = x => x.durum === "satildi" ? `<span class="etiket bitti">${x.tur === "kiralik" ? "KİRALANDI" : "SATILDI"}</span>` : `<span class="etiket${x.tur === "kiralik" ? " kira" : ""}">${x.tur === "kiralik" ? "KİRALIK" : "SATILIK"}</span>`;
+const gorsel = (x, g) => Array.isArray(x.foto) && x.foto.length && /^data:image\//.test(x.foto[0]) ? `<img src="${x.foto[0]}" alt="">` : bina(x.no, g);
+document.getElementById("oAdres").textContent = VERI.ofis.adres;
+document.getElementById("oSaat").textContent = VERI.ofis.saat;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const tl = n => n.toLocaleString("tr-TR") + " TL";
@@ -294,9 +298,10 @@ function liste(){
   if (F.sira === "ucuz") l.sort((a,b) => a.fiyat - b.fiyat);
   else if (F.sira === "pahali") l.sort((a,b) => b.fiyat - a.fiyat);
   else l.sort((a,b) => a.gun - b.gun);
+  l = l.filter(x => x.durum !== "satildi").concat(l.filter(x => x.durum === "satildi"));
   $("sayac").textContent = l.length + " ilan" + (F.yer !== "hepsi" ? ", " + F.yer : "");
-  $("liste").innerHTML = l.length ? l.map(x => `<button class="kart" type="button" data-no="${x.no}">
-    <div class="resim">${bina(x.no)}<span class="etiket${x.tur === "kiralik" ? " kira" : ""}">${x.tur === "kiralik" ? "KİRALIK" : "SATILIK"}</span></div>
+  $("liste").innerHTML = l.length ? l.map(x => `<button class="kart${x.durum === "satildi" ? " bitti" : ""}" type="button" data-no="${x.no}">
+    <div class="resim">${gorsel(x)}${etiket(x)}</div>
     <div class="govde"><span class="fiyat">${fiyatYaz(x)}</span><span class="baslik">${esc(x.baslik)}</span><span class="yer">${esc(x.mah)}, ${esc(x.yer)}</span>
     <span class="ozet"><span><b>${esc(x.oda)}</b></span><span><b>${x.m2}</b> m²</span><span>Kat <b>${esc(x.kat)}</b></span><span>${x.gun} gün önce</span></span></div></button>`).join("")
     : `<div class="bos">Bu ölçütlere uyan ilan şu an yok. Aradığınızı WhatsApp'tan yazın, yeni ilan gelince size haber verelim.</div>`;
@@ -318,9 +323,11 @@ function ac(no){
   const x = ILANLAR.find(i => i.no === no); if (!x) return;
   sonOdak = document.activeElement;
   const m2f = x.tur === "satilik" ? `<div><span>m² fiyatı</span><b>${tl(Math.round(x.fiyat / x.m2))}</b></div>` : "";
-  $("detay").innerHTML = `<div class="resim" style="position:relative">${bina(x.no, true)}<span class="etiket${x.tur === "kiralik" ? " kira" : ""}">${x.tur === "kiralik" ? "KİRALIK" : "SATILIK"}</span><button class="kapat" type="button" id="kapat" aria-label="Kapat">×</button></div>
+  $("detay").innerHTML = `<div class="resim" style="position:relative">${gorsel(x, true)}${etiket(x)}<button class="kapat" type="button" id="kapat" aria-label="Kapat">×</button></div>
   <div class="dic"><span class="fiyat">${fiyatYaz(x)}</span><h3 id="dBaslik" style="margin-top:6px">${esc(x.baslik)}</h3><p class="yer">${esc(x.mah)}, ${esc(x.yer)} · İlan no ${x.no}</p>
   <div class="tablo"><div><span>Oda</span><b>${esc(x.oda)}</b></div><div><span>Brüt alan</span><b>${x.m2} m²</b></div><div><span>Kat</span><b>${esc(x.kat)}</b></div><div><span>Bina yaşı</span><b>${x.yas}</b></div><div><span>Isınma</span><b>${esc(x.isit)}</b></div><div><span>Site içinde</span><b>${x.site ? "Evet" : "Hayır"}</b></div>${m2f}</div>
+  ${Array.isArray(x.foto) && x.foto.length > 1 ? `<div class="fotolar">${x.foto.filter(f => /^data:image\//.test(f)).map(f => `<img src="${f}" alt="">`).join("")}</div>` : ""}
+  ${x.durum === "satildi" ? `<p class="uyari"><b>Bu ilan ${x.tur === "kiralik" ? "kiralandı" : "satıldı"}.</b> Benzer daireler için WhatsApp'tan yazın.</p>` : ""}
   <p>${esc(x.acik)}</p>
   <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn wa" type="button" id="sor">Bu ilanı WhatsApp'tan sorun</button><button class="btn cizgi" type="button" id="gez">Gezmek için gün isteyin</button></div>
   <div class="mesaj" id="dMesaj"></div><p class="uyari" id="dUyari"></p></div>`;
